@@ -1,0 +1,27 @@
+[package]
+name = "vector-milkdrop"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "A clean-room MilkDrop-style music visualizer, rendered headless on the CPU, for Vector bots"
+repository = "https://github.com/lucky-edgelord/vector-milkdrop"
+readme = "README.md"
+keywords = ["visualizer", "milkdrop", "vector", "bot", "audio"]
+categories = ["multimedia::video", "multimedia::audio"]
+rust-version = "1.75"
+
+[features]
+default = []
+# Share the visualizer into a Vector voice call as the bot's camera (needs vector_sdk with video).
+sdk = ["dep:vector_sdk", "dep:tokio"]
+
+[dependencies]
+vector_sdk = { version = "0.14.0", default-features = false, features = ["video"], optional = true }
+tokio = { version = "1", features = ["rt", "time", "sync", "process", "io-util"], optional = true }
+
+# Headless video isn't in a published vector_sdk yet: build from the branch its upstream PR comes from.
+[patch.crates-io]
+vector_sdk = { git = "https://github.com/lucky-edgelord/vector", branch = "headless-video" }
+
+[profile.test]
+opt-level = 3
